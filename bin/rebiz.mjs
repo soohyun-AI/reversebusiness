@@ -36,7 +36,7 @@ const SKILL_SRC = path.join(ROOT, 'skill', SKILL_NAME);
 const VIEWER_SRC = path.join(ROOT, 'viewer');
 const TOOLS = path.join(SKILL_SRC, 'tools');
 const EXAMPLE = path.join(ROOT, 'examples', 'aicitybuilders-vibecoding');
-const NPX = 'npx github:wonseokjung/reversebusiness';
+const NPX = 'npx --allow-git=root github:wonseokjung/reversebusiness';
 const HOME = os.homedir();
 const T = makeTerm(process.stdout);
 const say = T.say;

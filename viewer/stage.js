@@ -818,7 +818,7 @@
     font(ctx, L.f.small, 300); ctx.fillStyle = C.dim;
     ctx.fillText(T.motto, W / 2, wy + 136 * s);
     font(ctx, L.f.mono * 0.9, 400, true); ctx.fillStyle = C.hi;
-    var cmd = 'npx github:wonseokjung/reversebusiness';
+    var cmd = 'npx --allow-git=root github:wonseokjung/reversebusiness';
     if (ctx.measureText(cmd).width > W - L.pad * 2) font(ctx, L.f.mono * 0.9 * (W - L.pad * 2) / ctx.measureText(cmd).width, 400, true);
     ctx.fillText(cmd, W / 2, wy + (L.portrait ? 230 : 196) * s);
     ctx.restore();

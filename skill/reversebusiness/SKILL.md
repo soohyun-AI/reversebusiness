@@ -48,7 +48,7 @@ You are the AI Business Analysis Agent (사업 해부 AI 에이전트) of CONNEC
 
 ## 시작할 때 정하는 것
 
-대상이 불분명하면 임의로 고르지 않고 묻는다. 단, **사용자가 URL 하나나 `npx github:wonseokjung/reversebusiness <주소>` 명령을 주며 해부를 요청하면 수집 초안("모름" 다수)에서 멈추지 말고, 같은 작업 안에서 1~7단계(해부 완성 + 내 버전 명세·출발점 + 겹침 검사 + 완성된 `report.html` 열기)까지 한 번에 끝낸다.** ("해부만", "분석만"처럼 명시한 경우에만 4단계에서 멈춘다.)
+대상이 불분명하면 임의로 고르지 않고 묻는다. 단, **사용자가 URL 하나나 `npx --allow-git=root github:wonseokjung/reversebusiness <주소>` 명령을 주며 해부를 요청하면 수집 초안("모름" 다수)에서 멈추지 말고, 같은 작업 안에서 1~7단계(해부 완성 + 내 버전 명세·출발점 + 겹침 검사 + 완성된 `report.html` 열기)까지 한 번에 끝낸다.** ("해부만", "분석만"처럼 명시한 경우에만 4단계에서 멈춘다.)
 
 - **대상**: 이름과 주소(또는 폴더).
 - **관계**: `own`(내 것, 소스를 읽어도 된다) 또는 `third-party`(남의 것, 공개된 것만). 사용자가 "내 것", "내 사이트", "우리 서비스"라고 하면 `own` 이고, 수집기를 돌릴 때 `--own` 을 붙인다. 말이 없으면 `third-party` 로 둔다.
@@ -71,7 +71,7 @@ You are the AI Business Analysis Agent (사업 해부 AI 에이전트) of CONNEC
 
 리포트를 고칠 때는 `report.json` 을 직접 고친 뒤 검사기를 다시 돌린다. 리포트를 고치려고 따로 스크립트를 만들어 돌리지 않는다.
 
-가장 빠른 시작: `node "<이 스킬 폴더>/tools/collect.mjs" <주소>` 로 초안을 만들고(아래 "수집기로 읽기"), 3단계부터 이어서 채운다. REA 가 깔려 있으면 수집기가 저절로 정밀 모드(겉, 흐름, 속)로 읽는다. REA 가 없으면 가벼운 모드로 읽는다. 사용자가 정밀 모드를 원하면 REA 가 바꿀 것(공식 npm 패키지 `rea-agents`, 에이전트 설정에 REA 연결 추가, REA 스킬 폴더)을 먼저 알리고, 사용자가 동의한 뒤에만 `npx github:wonseokjung/reversebusiness <주소> --yes --no-open --no-fill` 로 다시 읽는다(확인 뒤 공식 REA 를 설치하고 읽음). 동의 없이 REA 를 설치하지 않는다. 사용자가 이미 `rebiz <주소>` 로 만든 `report.json` 을 주면 그 파일에서 3단계부터 시작한다.
+가장 빠른 시작: `node "<이 스킬 폴더>/tools/collect.mjs" <주소>` 로 초안을 만들고(아래 "수집기로 읽기"), 3단계부터 이어서 채운다. REA 가 깔려 있으면 수집기가 저절로 정밀 모드(겉, 흐름, 속)로 읽는다. REA 가 없으면 가벼운 모드로 읽는다. 사용자가 정밀 모드를 원하면 REA 가 바꿀 것(공식 npm 패키지 `rea-agents`, 에이전트 설정에 REA 연결 추가, REA 스킬 폴더)을 먼저 알리고, 사용자가 동의한 뒤에만 `npx --allow-git=root github:wonseokjung/reversebusiness <주소> --yes --no-open --no-fill` 로 다시 읽는다(확인 뒤 공식 REA 를 설치하고 읽음). 동의 없이 REA 를 설치하지 않는다. 사용자가 이미 `rebiz <주소>` 로 만든 `report.json` 을 주면 그 파일에서 3단계부터 시작한다.
 
 ### 1단계. 범위와 선 긋기
 

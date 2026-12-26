@@ -14,10 +14,10 @@
 **Give it one business URL and dissect how the business works.** Learn who pays and why, how users arrive and convert, and how the landing page is structured — then generate a clean-room starter site for your own product without copying a single word, image, color, or line of code.
 
 ```bash
-npx github:wonseokjung/reversebusiness
+npx --allow-git=root github:wonseokjung/reversebusiness
 ```
 
-**One command installs the `reversebusiness` skill (and optionally [REA](https://github.com/morluto/rea) after you confirm).** Zero npm dependencies, Node 18+ (`macOS · Windows · Linux`; REA requires `Node 22.19+`, `24.11+`, or `26+`).
+**One command installs the `reversebusiness` skill (and optionally [REA](https://github.com/morluto/rea) after you confirm).** Zero npm dependencies, needs Node 18+ and [Git](https://git-scm.com) (`macOS · Windows · Linux`; REA requires `Node 22.19+`, `24.11+`, or `26+`).
 
 <p align="center">
   <img src="skill/reversebusiness/assets/mascot/greet.gif" width="68" alt="Joseon Damo Investigator · Greet">&nbsp;
@@ -40,7 +40,7 @@ npx github:wonseokjung/reversebusiness
 Or pass a URL directly from your terminal for a **one-stop pass**:
 
 ```bash
-npx github:wonseokjung/reversebusiness https://example.com --agent claude --yes
+npx --allow-git=root github:wonseokjung/reversebusiness https://example.com --agent claude --yes
 ```
 
 - **Live browser capture:** On desktop (`macOS` / `Windows` / GUI `Linux`), Chrome opens visibly with a temporary clean profile so you can watch sections get scanned and FAQ/pricing tabs expand in real time (pass `--headless` to hide Chrome, or `--no-render` to fetch HTML only).
@@ -135,7 +135,7 @@ Cross-platform CI (`.github/workflows/test.yml`) runs the full suite on `ubuntu-
 <!-- team:start -->
 ## CONNECT AI LAB's AI Agent Team (14) · ELDO Browser
 
-I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>

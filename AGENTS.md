@@ -4,11 +4,11 @@ Guide for AI coding agents working on this repo or using the `reversebusiness` s
 
 ## Quick English Summary (Always Complete End-to-End)
 
-**Never stop at the raw collector draft (`unknown` cells) — even if the user only pastes `npx github:wonseokjung/reversebusiness <URL>` in chat.** Complete the full flow in the same turn (and reply in the user's language, English or Korean):
+**Never stop at the raw collector draft (`unknown` cells) — even if the user only pastes `npx --allow-git=root github:wonseokjung/reversebusiness <URL>` in chat.** Complete the full flow in the same turn (and reply in the user's language, English or Korean):
 
 1. Read `skill/reversebusiness/SKILL.md` first.
 2. Run the collector to gather grounded evidence without opening an unfinished view first:
-   `npx github:wonseokjung/reversebusiness <URL> --no-open --no-fill [--headless]` (add `--own` only for the user's own site).
+   `npx --allow-git=root github:wonseokjung/reversebusiness <URL> --no-open --no-fill [--headless]` (add `--own` only for the user's own site).
 3. Read `report.json`, `source.json`, and `evidence/` (if present), fill all interpretive fields (`meta.one_line`, `sections.money.customer`, `problem`, `sections.flow.steps` including `first_value` and `return`, `sections.map.screens[].purpose`, `sections.unknowns`), set `meta.draft = false`, and write cell 6 (`sections.my_version`) unless the user explicitly requested analysis-only.
 4. Run `rebiz check report.json` (or `--dissect-only` when analysis-only), then `rebiz build report.json --out ./my-version --force` (which also runs `clone-check`).
 5. Rebuild & open the finished view: `rebiz view report.json --mine ./my-version --out ./report.html` (pass `--lang en` when working in English, `--lang ko` for Korean).
@@ -19,13 +19,13 @@ reversebusiness 는 사업 웹사이트 주소 하나를 받아 그 사업을 �
 
 ## 사용자가 해부를 부탁하면
 
-**중요: 사용자가 `npx github:wonseokjung/reversebusiness <주소>` 를 채팅에 그대로 실행해 달라고 하거나 실행 결과를 보여 주더라도, 수집기가 만든 초안(`모름` 상태)에서 멈추지 마세요.** 수집기(`rebiz <주소>`)는 1단계(근거 수집과 초안 작성)까지만 대신할 뿐이므로, 에이전트가 같은 턴 안에서 아래 3~5단계까지 끝까지 마치고 완성된 화면을 열어 주어야 합니다.
+**중요: 사용자가 `npx --allow-git=root github:wonseokjung/reversebusiness <주소>` 를 채팅에 그대로 실행해 달라고 하거나 실행 결과를 보여 주더라도, 수집기가 만든 초안(`모름` 상태)에서 멈추지 마세요.** 수집기(`rebiz <주소>`)는 1단계(근거 수집과 초안 작성)까지만 대신할 뿐이므로, 에이전트가 같은 턴 안에서 아래 3~5단계까지 끝까지 마치고 완성된 화면을 열어 주어야 합니다.
 
 1. 스킬 본문을 먼저 읽습니다: `skill/reversebusiness/SKILL.md` (설치된 곳에서는 스킬 폴더의 `SKILL.md`).
 2. 주소만 받았다면 수집기로 초안을 만듭니다 (에이전트 안에서 돌릴 때는 완성 전에 빈 화면이 먼저 열리지 않게 `--no-open --no-fill` 을 붙입니다).
 
    ```bash
-   npx github:wonseokjung/reversebusiness <주소> --no-open --no-fill
+   npx --allow-git=root github:wonseokjung/reversebusiness <주소> --no-open --no-fill
    ```
 
    사용자가 "내 것"이라고 하면 `--own` 을 붙입니다. 사용자가 이미 만든 `report.json` 을 주면 그 파일에서 이어서 채웁니다.

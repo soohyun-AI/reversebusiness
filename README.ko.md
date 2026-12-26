@@ -14,10 +14,10 @@
 **사업 웹사이트 주소 하나를 넣으면 그 사업을 해부합니다.** 누가 왜 돈을 내는지, 어디서 들어와 어디서 결제하는지, 페이지가 어떤 층으로 짜여 있는지를 확인된 만큼만 정리하고, 구조만 배워 내 버전을 새로 만듭니다. 원본의 문구, 이름, 이미지, 코드는 복제하지 않습니다.
 
 ```bash
-npx github:wonseokjung/reversebusiness
+npx --allow-git=root github:wonseokjung/reversebusiness
 ```
 
-**한 줄이면 `reversebusiness` 스킬이 설치되고, 원하시면 확인을 거쳐 공식 [REA](https://github.com/morluto/rea) 도 함께 연결됩니다.** 의존성 0개, Node 18 이상 (`macOS · Windows · Linux` 지원, REA 정밀 모드는 Node `22.19+`, `24.11+`, `26+`).
+**한 줄이면 `reversebusiness` 스킬이 설치되고, 원하시면 확인을 거쳐 공식 [REA](https://github.com/morluto/rea) 도 함께 연결됩니다.** 의존성 0개, Node 18 이상과 [Git](https://git-scm.com)이 필요합니다 (`macOS · Windows · Linux` 지원, REA 정밀 모드는 Node `22.19+`, `24.11+`, `26+`).
 
 <p align="center">
   <img src="skill/reversebusiness/assets/mascot/greet.gif" width="68" alt="포도청 다모 사업 분석가 · 인사">&nbsp;
@@ -40,7 +40,7 @@ npx github:wonseokjung/reversebusiness
 터미널에서 주소 하나만 바로 넘겨 **원스탑으로 끝까지** 실행할 수도 있습니다:
 
 ```bash
-npx github:wonseokjung/reversebusiness https://example.com --agent claude --yes
+npx --allow-git=root github:wonseokjung/reversebusiness https://example.com --agent claude --yes
 ```
 
 - **실시간 Chrome 창 보기:** macOS · Windows 데스크톱에서는 임시 프로필 Chrome 창이 화면에 직접 떠서 구역을 훑고 가격 탭·FAQ 를 누르는 모습을 실시간으로 보여 줍니다 (`--headless` 로 숨기기 가능, `--no-render` 는 HTML 만 읽기).
@@ -117,7 +117,7 @@ rebiz clone-check ./my-version --source source.json # 원본 문구·이름·이
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>

@@ -27,7 +27,7 @@
 ## 다시 열어 보기
 
 ```bash
-npx github:wonseokjung/reversebusiness demo
+npx --allow-git=root github:wonseokjung/reversebusiness demo
 # 저장소를 받아 둔 경우
 node bin/rebiz.mjs view examples/aicitybuilders-vibecoding/report.json --mine examples/aicitybuilders-vibecoding/my-version
 node bin/rebiz.mjs check examples/aicitybuilders-vibecoding/report.json

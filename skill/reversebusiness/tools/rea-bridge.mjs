@@ -27,6 +27,17 @@ const isFile = (p) => { try { return fs.statSync(p).isFile(); } catch { return f
 const subdirs = (dir) => { try { return fs.readdirSync(dir).map((d) => path.join(dir, d)).sort().reverse(); } catch { return []; } };
 const isWinBatch = (p, platform = process.platform) => platform === 'win32' && /\.(cmd|bat)$/i.test(String(p));
 
+// cmd.exe 로 감싼 명령의 인자. 실행 파일의 길에 빈칸이 있으면(사용자 이름이 두 낱말) cmd.exe 가 바깥 따옴표를 벗겨 버린다.
+// 그래서 /s 와 바깥 따옴표로 한 줄을 만들고, 명령으로 읽힐 수 있는 글자가 든 값은 따옴표 안에 둔다.
+export function winArgs(cmd, args) {
+  if (cmd !== 'cmd.exe' || args[1] !== '/c') return { args, opts: {} };
+  const q = (a) => {
+    if (/[\r\n]/.test(a) || (a.includes('"') && /[&|<>^]/.test(a))) throw new Error('Windows 명령에 넣을 수 없는 글자가 있습니다');
+    return /^[^\s"&|<>^(),;=]+$/.test(a) ? a : `"${a.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"`;
+  };
+  return { args: ['/d', '/s', '/c', `"${args.slice(2).map((a) => q(String(a))).join(' ')}"`], opts: { windowsVerbatimArguments: true } };
+}
+
 function versionOf(bin, platform = process.platform) {
   try {
     const r = isWinBatch(bin, platform)
@@ -110,9 +121,9 @@ export function runRea(runner, args, { timeoutMs = 60000, cwd, env = process.env
   return new Promise((resolve) => {
     let out = Buffer.alloc(0), err = '', timedOut = false, done = false;
     let child;
-    try { child = spawn(runner.cmd, [...runner.pre, ...args], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { resolve({ code: -1, stdout: '', stderr: String(e && e.message), timedOut: false }); return; }
+    try { const w = winArgs(runner.cmd, [...runner.pre, ...args]); child = spawn(runner.cmd, w.args, { ...w.opts, cwd, env, stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { resolve({ code: -1, stdout: '', stderr: String(e && e.message), timedOut: false }); return; }
     const finish = (code) => { if (done) return; done = true; clearTimeout(timer); resolve({ code, stdout: out.toString('utf8'), stderr: err.slice(-2000), timedOut }); };
-    const timer = setTimeout(() => { timedOut = true; try { child.kill('SIGKILL'); } catch { /* 이미 끝남 */ } }, timeoutMs);
+    const timer = setTimeout(() => { timedOut = true; try { if (runner.cmd === 'cmd.exe') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }); child.kill('SIGKILL'); } catch { /* 이미 끝남 */ } }, timeoutMs);
     child.stdout.on('data', (d) => { if (out.length < maxBytes) out = Buffer.concat([out, d]); });
     child.stderr.on('data', (d) => { err += d; if (err.length > 20000) err = err.slice(-10000); });
     child.on('error', (e) => { err += String(e && e.message); finish(-1); });

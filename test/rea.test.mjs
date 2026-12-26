@@ -12,7 +12,7 @@ import { collect, buildDraftFromPages } from '../skill/reversebusiness/tools/col
 import { checkReport } from '../skill/reversebusiness/tools/check-report.mjs';
 import { buildDraft } from '../skill/reversebusiness/tools/from-rea.mjs';
 import { findBrowser } from '../skill/reversebusiness/tools/render.mjs';
-import { REA_PACKAGE, nodeOk, findRea, reaRunner, reaInstaller } from '../skill/reversebusiness/tools/rea-bridge.mjs';
+import { REA_PACKAGE, nodeOk, findRea, reaRunner, reaInstaller, winArgs } from '../skill/reversebusiness/tools/rea-bridge.mjs';
 import { classifyHosts, scanScripts, termsForbidCodeReading } from '../skill/reversebusiness/tools/deep.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -129,6 +129,10 @@ test('REA 를 부르는 이름은 공식 npm 패키지 하나뿐이고, Node 판
   const winRun = reaRunner({ env: { PATH: '', APPDATA: winApp, REBIZ_NODE: 'v24.11.0' }, home: tmp(), platform: 'win32' });
   assert.equal(winRun.cmd, 'cmd.exe');
   assert.deepEqual(winRun.pre, ['/d', '/c', winBin]);
+  // 사용자 이름에 빈칸이 있으면 cmd.exe 가 바깥 따옴표를 벗겨 "C:\\Users\\홍" 을 찾는다: /s 와 바깥 따옴표로 막고, & 가 든 값은 따옴표 안에 둔다
+  assert.deepEqual(winArgs('cmd.exe', ['/d', '/c', 'C:\\Users\\홍 길동\\npm\\codex.cmd', '-C', 'D:\\R&D', 'Bash(node "x" check:*)', '--json']),
+    { args: ['/d', '/s', '/c', '""C:\\Users\\홍 길동\\npm\\codex.cmd" -C "D:\\R&D" "Bash(node \\"x\\" check:*)" --json"'], opts: { windowsVerbatimArguments: true } });
+  assert.deepEqual(winArgs('/bin/rea', ['a b']), { args: ['a b'], opts: {} });
   fs.rmSync(dir, { recursive: true, force: true });
   fs.rmSync(empty, { recursive: true, force: true });
 });

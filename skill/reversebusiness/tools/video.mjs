@@ -140,7 +140,11 @@ export async function recordVideo(reportPath, { out = '', mine = '', lang = '', 
       const pct = Number(await evaluate('parseInt(document.getElementById("rec-fill").style.width, 10) || 0'));
       const tenth = Math.floor(pct / 25);
       if (!info && tenth > last && pct < 100) { last = tenth; if (tenth > 0) onStep(`  ${tenth * 25}%`); }
-      if (!info && t > 3000 && !(await evaluate('!document.getElementById("rec").hidden'))) throw new VideoStop('record-failed', `영상을 그리다 멈췄어요: ${(await evaluate('document.getElementById("stage-msg").textContent')) || '까닭을 알 수 없음'}`);
+      if (!info && t > 3000 && !(await evaluate('!document.getElementById("rec").hidden'))) {
+        // 느린 컴퓨터에서는 위에서 물어본 바로 뒤에 저장이 끝날 수 있다. 멈췄다고 하기 전에 한 번 더 본다.
+        info = await evaluate('window.__rebizLastVideo || null');
+        if (!info) throw new VideoStop('record-failed', `영상을 그리다 멈췄어요: ${(await evaluate('document.getElementById("stage-msg").textContent')) || '까닭을 알 수 없음'}`);
+      }
     }
     if (!info) throw new VideoStop('timeout', '영상 저장이 시간 한도를 넘었어요.');
     for (let t = 0; !stat.done && t < L.downloadMs; t += 200) await sleep(200);

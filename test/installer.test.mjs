@@ -174,7 +174,7 @@ test('도움말, 판 번호, 모르는 인자', () => {
   assert.deepEqual(Object.keys(pkg.bin), ['rebiz']);
   assert.equal(pkg.private, true);
   assert.equal(run(dir, '--version').out.trim(), pkg.version);
-  assert.match(run(dir, '--help').out, /npx github:wonseokjung\/reversebusiness <주소>/);
+  assert.match(run(dir, '--help').out, /npx --allow-git=root github:wonseokjung\/reversebusiness <주소>/);
   const bad = run(dir, '--nope');
   assert.equal(bad.status, 2);
   assert.match(bad.out, /모르는 인자: --nope/);
